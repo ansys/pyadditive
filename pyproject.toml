@@ -48,18 +48,18 @@ dependencies = [
 tests = [
   "ansys-platform-instancemanagement==1.2.0",
   "dill==0.4.1",
-  "google-api-python-client==2.200.0",
-  "googleapis-common-protos==1.75.3",
+  "google-api-python-client==2.201.0",
+  "googleapis-common-protos==1.76.0",
   "grpcio==1.83.1",
   "grpcio-health-checking==1.83.1",
   "numpy==2.2.6",
   "pandas==2.3.3",
-  "platformdirs==4.11.4",
-  "protobuf==7.36.1",
+  "platformdirs==4.12.4",
+  "protobuf==7.36.2",
   "six==1.17.0",
   "tqdm==4.70.1",
-  "pydantic==2.13.5",
-  "pytest==9.1.1",
+  "pydantic==2.14.2",
+  "pytest==9.2.0",
   "pytest-cov==7.1.0"
 ]
 
@@ -72,7 +72,7 @@ doc = [
   "numpydoc==1.11.0",
   "phantomjs==1.4.1",
   "pypandoc==1.17",
-  "pyvista==0.49.0",
+  "pyvista==0.49.1",
   "ipywidgets==8.1.9",
   "trame==4.0.0",
   "trame-vtk==2.11.17",
