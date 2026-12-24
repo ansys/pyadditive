@@ -56,7 +56,7 @@ material_files = examples.download_custom_material()
 # Load custom material files
 # --------------------------
 # Use the :meth:`~Additive.load_material` method on the ``additive`` object to
-# load custom material defnition files. The method returns an :class:`~AdditiveMaterial`
+# load custom material definition files. The method returns an :class:`~AdditiveMaterial`
 # object that you can use in simulations. The :class:`~AdditiveMaterial` object
 # exists only in the current Python session and is not saved.
 
