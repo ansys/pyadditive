@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,16 +19,9 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Provides input and result summary containers for thermal history simulations."""
 
-from ansys.additive.core.geometry_file import BuildFile, StlFile
-from ansys.additive.core.machine import AdditiveMachine
-from ansys.additive.core.material import AdditiveMaterial
-from ansys.additive.core.simulation import (
-    SimulationInputBase,
-    SimulationStatus,
-    SimulationSummaryBase,
-)
 from ansys.api.additive.v0.additive_domain_pb2 import BuildFile as BuildFileMessage
 from ansys.api.additive.v0.additive_domain_pb2 import (
     CoaxialAverageSensorInputs as CoaxialAverageSensorInputsMessage,
@@ -39,6 +32,15 @@ from ansys.api.additive.v0.additive_domain_pb2 import (
     ThermalHistoryInput as ThermalHistoryInputMessage,
 )
 from ansys.api.additive.v0.additive_simulation_pb2 import SimulationRequest
+
+from ansys.additive.core.geometry_file import BuildFile, StlFile
+from ansys.additive.core.machine import AdditiveMachine
+from ansys.additive.core.material import AdditiveMaterial
+from ansys.additive.core.simulation import (
+    SimulationInputBase,
+    SimulationStatus,
+    SimulationSummaryBase,
+)
 
 
 class Range:

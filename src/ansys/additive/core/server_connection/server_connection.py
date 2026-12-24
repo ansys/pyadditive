@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,6 +19,7 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Provides definitions and utilities for connecting to the Additive server."""
 
 import logging
@@ -29,11 +30,15 @@ import weakref
 from dataclasses import dataclass
 from pathlib import Path
 
+import ansys.platform.instancemanagement as pypim
 import grpc
+from ansys.api.additive.v0.additive_materials_pb2_grpc import MaterialsServiceStub
+from ansys.api.additive.v0.additive_server_info_pb2_grpc import ServerInfoServiceStub
+from ansys.api.additive.v0.additive_settings_pb2_grpc import SettingsServiceStub
+from ansys.api.additive.v0.additive_simulation_pb2_grpc import SimulationServiceStub
 from google.longrunning.operations_pb2_grpc import OperationsStub
 from google.protobuf.empty_pb2 import Empty
 
-import ansys.platform.instancemanagement as pypim
 from ansys.additive.core.server_connection.constants import (
     DEFAULT_PRODUCT_VERSION,
     LOCALHOST,
@@ -42,10 +47,6 @@ from ansys.additive.core.server_connection.constants import (
 )
 from ansys.additive.core.server_connection.local_server import LocalServer
 from ansys.additive.core.server_connection.network_utils import create_channel
-from ansys.api.additive.v0.additive_materials_pb2_grpc import MaterialsServiceStub
-from ansys.api.additive.v0.additive_server_info_pb2_grpc import ServerInfoServiceStub
-from ansys.api.additive.v0.additive_settings_pb2_grpc import SettingsServiceStub
-from ansys.api.additive.v0.additive_simulation_pb2_grpc import SimulationServiceStub
 
 
 @dataclass(frozen=True)

@@ -22,7 +22,7 @@ maintainers = [{name = "ANSYS, Inc.", email = "pyansys.core@ansys.com"}]
 name = "ansys-additive-core"
 readme = "README.rst"
 requires-python = ">=3.10,<4"
-version = "0.21.dev13"
+version = "0.22.dev0"
 
 dependencies = [
   "ansys-api-additive==5.1.6",
@@ -145,6 +145,8 @@ ignore = [
   "ISC001", # Ruff formatter incompatible
   "S101", # flake8-bandit - use of assert
   "ERA001", # eradicate - commented out code
+  "ICN001", # flake8-import-conventions - datetime alias would break datetime.now() calls
+  "PLW1641", # pylint - classes defining __eq__ are intentionally unhashable
 ]
 select = [
   # "A", # flake8-builtins

@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,11 +19,11 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Provides input and result summary containers for material tuning."""
 
 import os
 
-from ansys.additive.core.simulation import SimulationInputBase
 from ansys.api.additive.v0.additive_domain_pb2 import (
     MaterialTuningInput as MaterialTuningInputMessage,
 )
@@ -31,6 +31,8 @@ from ansys.api.additive.v0.additive_domain_pb2 import (
     MaterialTuningResult as MaterialTuningResultMessage,
 )
 from ansys.api.additive.v0.additive_simulation_pb2 import SimulationRequest
+
+from ansys.additive.core.simulation import SimulationInputBase
 
 
 class MaterialTuningInput(SimulationInputBase):
