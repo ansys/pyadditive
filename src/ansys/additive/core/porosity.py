@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,9 +19,16 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Provides input and result summary containers for porosity simulations."""
 
 import math
+
+from ansys.api.additive.v0.additive_domain_pb2 import (
+    PorosityInput as PorosityInputMessage,
+)
+from ansys.api.additive.v0.additive_domain_pb2 import PorosityResult
+from ansys.api.additive.v0.additive_simulation_pb2 import SimulationRequest
 
 from ansys.additive.core.machine import AdditiveMachine
 from ansys.additive.core.material import AdditiveMaterial
@@ -30,11 +37,6 @@ from ansys.additive.core.simulation import (
     SimulationStatus,
     SimulationSummaryBase,
 )
-from ansys.api.additive.v0.additive_domain_pb2 import (
-    PorosityInput as PorosityInputMessage,
-)
-from ansys.api.additive.v0.additive_domain_pb2 import PorosityResult
-from ansys.api.additive.v0.additive_simulation_pb2 import SimulationRequest
 
 
 class PorosityInput(SimulationInputBase):
@@ -73,7 +75,7 @@ class PorosityInput(SimulationInputBase):
                 repr += k.replace("_", "", 1) + ": " + str(getattr(self, k)) + "\n"
         return repr
 
-    def __eq__(self, __o: object) -> bool:
+    def __eq__(self, __o: object, /) -> bool:
         if not isinstance(__o, PorosityInput):
             return False
         return (

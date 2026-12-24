@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,6 +19,7 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Provides a client for interacting with the Additive service."""
 
 import logging
@@ -28,6 +29,14 @@ import time
 from pathlib import Path
 
 import grpc
+from ansys.api.additive import __version__ as api_version
+from ansys.api.additive.v0.additive_materials_pb2 import (
+    AddMaterialRequest,
+    GetMaterialRequest,
+    RemoveMaterialRequest,
+)
+from ansys.api.additive.v0.additive_operations_pb2 import OperationMetadata
+from ansys.api.additive.v0.additive_settings_pb2 import SettingsRequest
 from google.longrunning.operations_pb2 import Operation
 from google.protobuf.empty_pb2 import Empty
 
@@ -78,14 +87,6 @@ from ansys.additive.core.thermal_history import (
     ThermalHistoryInput,
     ThermalHistorySummary,
 )
-from ansys.api.additive import __version__ as api_version
-from ansys.api.additive.v0.additive_materials_pb2 import (
-    AddMaterialRequest,
-    GetMaterialRequest,
-    RemoveMaterialRequest,
-)
-from ansys.api.additive.v0.additive_operations_pb2 import OperationMetadata
-from ansys.api.additive.v0.additive_settings_pb2 import SettingsRequest
 
 ADDRESS_ENV_VAR = "ANSYS_ADDITIVE_ADDRESS"
 """Environment variable defining the address of the server to connect to."""

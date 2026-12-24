@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,11 +19,11 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Provides a container for machine parameters."""
 
 import math
 
-import ansys.additive.core.conversions as conversions
 from ansys.api.additive.v0.additive_domain_pb2 import (
     HeatSourceModelType as HeatSourceModelEnumMessage,
 )
@@ -33,6 +33,8 @@ from ansys.api.additive.v0.additive_domain_pb2 import (
 from ansys.api.additive.v0.additive_domain_pb2 import (
     RingModeIndex as RingModeIndexEnumMessage,
 )
+
+import ansys.additive.core.conversions as conversions
 
 
 class MachineConstants:
@@ -173,7 +175,7 @@ class AdditiveMachine:
         repr += "defocus: {} m\n".format(self._defocus)
         return repr
 
-    def __eq__(self, __o: object) -> bool:
+    def __eq__(self, __o: object, /) -> bool:
         if not isinstance(__o, AdditiveMachine):
             return False
         return all(getattr(self, k) == getattr(__o, k) for k in self.__dict__)
@@ -195,7 +197,7 @@ class AdditiveMachine:
             return HeatSourceModelEnumMessage.HEAT_SOURCE_MODEL_DYNAMIC_DEFOCUS
         else:
             raise ValueError(
-                "Invalid heat_source_model name: {}. " "Valid values are {}.".format(
+                "Invalid heat_source_model name: {}. Valid values are {}.".format(
                     name, MachineConstants.AVAILABLE_HEAT_SOURCE_MODELS
                 )
             )

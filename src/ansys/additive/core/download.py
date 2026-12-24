@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,20 +19,22 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Provides a function for downloading files from the server to the client."""
 
 import datetime
 import hashlib
 import os
 
+from ansys.api.additive.v0.additive_server_info_pb2_grpc import ServerInfoServiceStub
+from ansys.api.additive.v0.additive_simulation_pb2 import DownloadFileRequest
+from ansys.api.additive.v0.additive_simulation_pb2_grpc import SimulationServiceStub
+
 from ansys.additive.core.progress_handler import (
     IProgressHandler,
     Progress,
     ProgressState,
 )
-from ansys.api.additive.v0.additive_server_info_pb2_grpc import ServerInfoServiceStub
-from ansys.api.additive.v0.additive_simulation_pb2 import DownloadFileRequest
-from ansys.api.additive.v0.additive_simulation_pb2_grpc import SimulationServiceStub
 
 
 def download_file(
