@@ -145,6 +145,8 @@ ignore = [
   "ISC001", # Ruff formatter incompatible
   "S101", # flake8-bandit - use of assert
   "ERA001", # eradicate - commented out code
+  "ICN001", # flake8-import-conventions - datetime alias would break datetime.now() calls
+  "PLW1641", # pylint - classes defining __eq__ are intentionally unhashable
 ]
 select = [
   # "A", # flake8-builtins

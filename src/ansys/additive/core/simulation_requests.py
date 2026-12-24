@@ -1,4 +1,4 @@
-# Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+# Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -19,11 +19,17 @@
 # LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
+
 """Set up methods for grpc simulation requests."""
 
 import hashlib
 import os
 from collections.abc import Iterator
+
+from ansys.api.additive.v0.additive_simulation_pb2 import (
+    SimulationRequest,
+    UploadFileRequest,
+)
 
 from ansys.additive.core.microstructure import MicrostructureInput
 from ansys.additive.core.microstructure_3d import Microstructure3DInput
@@ -36,10 +42,6 @@ from ansys.additive.core.progress_handler import (
 from ansys.additive.core.server_connection import ServerConnection
 from ansys.additive.core.single_bead import SingleBeadInput
 from ansys.additive.core.thermal_history import ThermalHistoryInput
-from ansys.api.additive.v0.additive_simulation_pb2 import (
-    SimulationRequest,
-    UploadFileRequest,
-)
 
 
 def __file_upload_reader(file_name: str, chunk_size=2 * 1024**2) -> Iterator[UploadFileRequest]:
