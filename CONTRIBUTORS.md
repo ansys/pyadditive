@@ -9,6 +9,7 @@
 * [Abdul Khader Khan](https://github.com/ABDULKHADERKHAN)
 * [Advait Chandorkar](https://github.com/AdvaitChandorkar07)
 * [Chad Queen](https://github.com/chadqueen)
+* [Chong Teng](https://github.com/chongtengansys)
 * [Jorge Martínez](https://github.com/jorgepiloto)
 * [Julie O'Hara](https://github.com/julieatansys)
 * [Kathy Pippert](https://github.com/PipKat)
