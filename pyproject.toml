@@ -55,7 +55,7 @@ tests = [
   "numpy==2.2.6",
   "pandas==2.3.3",
   "platformdirs==4.12.4",
-  "protobuf==7.37.0",
+  "protobuf==7.37.1",
   "six==1.17.0",
   "tqdm==4.70.1",
   "pydantic==2.14.4",
